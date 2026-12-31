@@ -1,0 +1,3 @@
+- insert:
+    - id: tudou-sidebar
+      name: '@local/dsh-tudou-sidebar'
