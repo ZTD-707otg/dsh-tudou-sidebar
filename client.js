@@ -97,22 +97,31 @@ window.__ModuleLoader__.load({
     };
 
     const STYLE = `
-.tudou-skills-root { height: 100%; overflow-y: auto; padding: 16px 12px 28px; box-sizing: border-box; color: var(--dsw-alias-label-primary); }
-.tudou-skills-hint { margin: 0 2px 12px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.5; }
-.tudou-skills-section { margin: 14px 0 6px; padding: 0 4px; color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
-.tudou-skills-item { display: flex; gap: 8px; width: 100%; box-sizing: border-box; margin: 2px 0; padding: 8px 9px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.tudou-skills-item:hover { background: var(--dsw-alias-bg-layer-1); }
-.tudou-skills-item.selected { background: var(--dsw-alias-bg-layer-1); border-color: var(--dsw-alias-brand-primary); }
-.tudou-skills-item:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
-.tudou-skills-index { flex: none; width: 18px; padding-top: 1px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.45; }
-.tudou-skills-copy { display: flex; flex-direction: column; min-width: 0; }
-.tudou-skills-label { font-size: 13px; font-weight: 500; line-height: 1.45; }
-.tudou-skills-desc { margin-top: 2px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.45; }
+.tudou-skills-root { height: 100%; overflow-y: auto; padding: 18px 14px 32px; box-sizing: border-box; color: var(--dsw-alias-label-primary); background: transparent; }
+.tudou-header { display: flex; align-items: center; gap: 10px; margin: 0 2px 12px; }
+.tudou-header-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px; background: var(--dsw-alias-card-tile-fill); color: var(--dsw-alias-brand-primary-new-colorprimary-new-color); }
+.tudou-header-copy { display: flex; flex-direction: column; min-width: 0; }
+.tudou-title { color: var(--dsw-alias-label-primary); font-size: 19px; font-weight: 600; line-height: 1.25; }
+.tudou-subtitle { margin-top: 2px; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 1.45; }
+.tudou-hint { margin: 0 2px 4px; padding: 10px 12px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.6; }
+.tudou-code { display: inline; padding: 1px 4px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 4px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-brand-primary-new-colorprimary-new-color); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; white-space: nowrap; }
+.tudou-skills-section { display: flex; align-items: center; gap: 6px; margin: 16px 2px 8px; color: var(--dsw-alias-label-tertiary); }
+.tudou-section-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--dsw-alias-brand-primary-new-colorprimary-new-color); }
+.tudou-section-title { color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.tudou-section-range { margin-left: auto; font-size: 11px; opacity: .75; }
+.tudou-skills-item { display: flex; align-items: flex-start; gap: 10px; width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 11px 12px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 12px; background: var(--dsw-alias-card-fill); color: var(--dsw-alias-label-primary); font: inherit; text-align: left; cursor: pointer; }
+.tudou-skills-item:hover { border-color: var(--dsw-alias-border-l3); background: var(--dsw-alias-card-fill-hover); }
+.tudou-skills-item.selected { border-color: var(--dsw-alias-brand-primary-new-colorprimary-new-color); background: color-mix(in srgb, var(--dsw-alias-brand-primary-new-colorprimary-new-color) 12%, var(--dsw-alias-card-fill)); }
+.tudou-skills-item:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary-new-colorprimary-new-color); outline-offset: 2px; }
+.tudou-skills-index { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 7px; background: var(--dsw-alias-card-tile-fill); color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 600; line-height: 1; }
+.tudou-skills-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 2px; }
+.tudou-skills-label { color: var(--dsw-alias-label-primary); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.tudou-skills-desc { color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.5; }
 .tudou-footer { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 13px; line-height: 20px; cursor: pointer; text-align: left; }
 .tudou-footer:hover { background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); }
-.tudou-footer:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+.tudou-footer:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary-new-colorprimary-new-color); outline-offset: 2px; }
 .tudou-footer-label { white-space: nowrap; }
-.tudou-chip { display: inline; margin: 0 2px; color: var(--dsw-alias-brand-primary); font-weight: 500; white-space: inherit; overflow-wrap: anywhere; }
+.tudou-chip { display: inline; margin: 0 2px; color: var(--dsw-alias-brand-primary-new-colorprimary-new-color); font-weight: 500; white-space: inherit; overflow-wrap: anywhere; }
 `;
 
     const MARKER_SOURCE = String.raw`(?<!\S)\/tudou[ \t]+(1[0-6]|[1-9])(?!\S)`;
@@ -139,8 +148,8 @@ window.__ModuleLoader__.load({
       return typeof current === 'string' ? current : key;
     }
 
-    function translateFrom(props) {
-      return typeof props.t === 'function' ? props.t : fallbackTranslate;
+    function translateFrom() {
+      return fallbackTranslate;
     }
 
     function Icon(props) {
@@ -176,7 +185,7 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots', 'sidebarRight', 'sidebarRightTabs', 'uiConversation', 'locale', 'sessions'],
       apply(ctx) {
-        const t = ctx.locale.bind(NS);
+        const t = fallbackTranslate;
 
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'tudou-sidebar: locale');
 
@@ -275,8 +284,13 @@ window.__ModuleLoader__.load({
           };
           const sections = SECTION_ORDER.map((section) => {
             const nums = ITEMS.filter((item) => item.section === section).map((item) => item.n);
+            const first = nums[0];
+            const last = nums[nums.length - 1];
             return h('div', { key: section },
-              h('div', { className: 'tudou-skills-section' }, tr(`sections.${section}`)),
+              h('div', { className: 'tudou-skills-section' },
+                h('span', { className: 'tudou-section-dot' }),
+                h('span', { className: 'tudou-section-title' }, tr(`sections.${section}`)),
+                h('span', { className: 'tudou-section-range' }, `${first}–${last}`)),
               nums.map((n) => {
                 const item = ITEMS.find((candidate) => candidate.n === n);
                 const label = tr(`skill.${n}.label`);
@@ -298,7 +312,17 @@ window.__ModuleLoader__.load({
           });
           return h('div', { className: 'tudou-skills-root' },
             h('style', null, STYLE),
-            h('p', { className: 'tudou-skills-hint' }, tr('hint')),
+            h('div', { className: 'tudou-header' },
+              h('span', { className: 'tudou-header-icon' }, h(Icon, { size: 20 })),
+              h('span', { className: 'tudou-header-copy' },
+                h('span', { className: 'tudou-title' }, tr('tab.title')),
+                h('span', { className: 'tudou-subtitle' }, '土豆姐的 16 条 AI 协作方法 · 点一条，直接开始'))),
+            h('p', { className: 'tudou-hint' },
+              '点一张卡片 → 输入框会预填 ',
+              h('code', { className: 'tudou-code' }, '/tudou 编号'),
+              '，接着补上你的任务再发送。也可以直接在输入框打 ',
+              h('code', { className: 'tudou-code' }, '/tudou 3 你的任务'),
+              '。'),
             sections);
         }
 
